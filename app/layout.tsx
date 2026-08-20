@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import ZoBeacon from './zo-beacon';
+import ZoAuthFragmentBridge from '@/components/ZoAuthFragmentBridge'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <body className="font-sans antialiased">
+        <ZoAuthFragmentBridge />
         <ZoBeacon />
         {children}
       </body>
