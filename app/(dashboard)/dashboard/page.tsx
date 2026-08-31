@@ -18,31 +18,31 @@ export default async function DashboardPage() {
   const session = { user };
 
   const { data: profile } = await supabase
-    .from('profiles')
+    .from('equityletter_profiles')
     .select('full_name')
     .eq('id', session.user.id)
     .single();
 
   // Fetch letter stats
   const { count: totalLetters } = await supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', session.user.id);
 
   const { count: draftCount } = await supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', session.user.id)
     .eq('status', 'draft');
 
   const { count: sentCount } = await supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', session.user.id)
     .eq('status', 'sent');
 
   const { data: recentLetters } = await supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id, title, status, recipient_count, created_at, sent_at')
     .eq('user_id', session.user.id)
     .order('created_at', { ascending: false })

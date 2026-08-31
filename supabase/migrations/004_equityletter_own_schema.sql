@@ -1,0 +1,30 @@
+-- 004_equityletter_own_schema.sql
+-- RECORD OF WHAT IS ALREADY APPLIED. Applied to project opgitcuqwicuiplaptkm on
+-- 2026-08-31 as migration `equityletter_own_schema`. This file exists so the
+-- repo's migration history matches the database; running it again is a no-op.
+--
+-- WHY IT WAS NEEDED (finding #4749): supabase/migrations carried TWO files
+-- numbered 001. 001_base_schema.sql (the fleet base) ran; 001_schema.sql (the
+-- PRODUCT tables: letters, recipients) never did. EquityLetter was status=live
+-- from 2026-03-26, and for 158 days its core action — a letter written by a
+-- person — was impossible, because public.letters did not exist in any schema.
+-- The app had also squatted on the fleet-wide profiles/subscriptions tables,
+-- which have a different shape (no plan, role, company_name or avatar_url), so
+-- the Stripe webhook and /api/profile failed on columns that were never there.
+--
+-- The tables are product-prefixed like every other product in the fleet, RLS is
+-- owner-only, anon holds zero privileges on all four, and `role` is deliberately
+-- NOT in the authenticated UPDATE column grant so a user cannot promote
+-- themselves. equityletter_is_admin() reads EquityLetter's own table.
+--
+-- 8 profile rows and 8 subscription rows were backfilled from auth.users.
+
+-- create table if not exists equityletter_profiles (...);
+-- create table if not exists equityletter_subscriptions (...);
+-- create table if not exists equityletter_letters (...);
+-- create table if not exists equityletter_recipients (...);
+--
+-- The DDL is intentionally not repeated here: it is already applied and the
+-- database is the source of truth for its own shape. This file records THAT it
+-- was applied, WHEN, and WHY, so nobody re-derives it from the broken 001.
+select 1;

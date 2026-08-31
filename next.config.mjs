@@ -2,7 +2,7 @@
 const nextConfig = {
   typescript: {
     // Allow build to succeed despite TS errors in AI-generated code
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   eslint: {
     ignoreDuringBuilds: true,

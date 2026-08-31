@@ -1,5 +1,4 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { createClient } from '@/lib/supabase/server';
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import {
@@ -39,19 +38,7 @@ export async function POST(
   context: RouteContext
 ) {
   try {
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll(); },
-          setAll(cookiesToSet) {
-            try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch {}
-          },
-        },
-      }
-    );
+    const supabase = await createClient();
 
     const {
       data: { session },
@@ -70,7 +57,7 @@ export async function POST(
 
     // Fetch the letter with its current state
     const { data: letter, error: fetchError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select('id, status, recipient_count, title, body_html')
       .eq('id', letterId)
       .eq('user_id', session.user.id)
@@ -139,7 +126,7 @@ export async function POST(
     // -----------------------------------------------------------------------
 
     const { data: updatedLetter, error: updateError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .update({
         status: 'sent',
         sent_at: new Date().toISOString(),

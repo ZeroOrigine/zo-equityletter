@@ -26,7 +26,7 @@ export default async function LettersPage({
   const offset = (page - 1) * limit;
 
   let countQuery = supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', session.user.id);
 
@@ -39,7 +39,7 @@ export default async function LettersPage({
   const totalPages = Math.ceil(total / limit);
 
   let dataQuery = supabase
-    .from('letters')
+    .from('equityletter_letters')
     .select('id, title, slug, status, recipient_count, created_at, sent_at, scheduled_at')
     .eq('user_id', session.user.id)
     .order('created_at', { ascending: false })

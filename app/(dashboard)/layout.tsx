@@ -18,7 +18,7 @@ export default async function DashboardLayout({
   const session = { user };
 
   const { data: profile } = await supabase
-    .from('profiles')
+    .from('equityletter_profiles')
     .select('full_name, email')
     .eq('id', session.user.id)
     .single();

@@ -10,7 +10,7 @@ export function getStripe(): Stripe {
       throw new Error('Missing environment variable: STRIPE_SECRET_KEY');
     }
     _stripe = new Stripe(key, {
-      apiVersion: '2023-10-16',
+      apiVersion: '2025-02-24.acacia',
       typescript: true,
     });
   }
@@ -21,7 +21,7 @@ export function getStripe(): Stripe {
 // This will only throw when actually accessed at runtime, not at build time
 export const stripe = typeof process !== 'undefined' && process.env.STRIPE_SECRET_KEY
   ? new Stripe(process.env.STRIPE_SECRET_KEY, {
-      apiVersion: '2023-10-16',
+      apiVersion: '2025-02-24.acacia',
       typescript: true,
     })
   : (null as unknown as Stripe);

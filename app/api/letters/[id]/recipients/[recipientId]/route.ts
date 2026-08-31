@@ -1,5 +1,4 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { createClient } from '@/lib/supabase/server';
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import {
@@ -67,19 +66,7 @@ export async function GET(
   context: RouteContext
 ) {
   try {
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll(); },
-          setAll(cookiesToSet) {
-            try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch {}
-          },
-        },
-      }
-    );
+    const supabase = await createClient();
 
     const {
       data: { session },
@@ -100,7 +87,7 @@ export async function GET(
     }
 
     const { data: recipient, error } = await supabase
-      .from('recipients')
+      .from('equityletter_recipients')
       .select(RECIPIENT_COLUMNS)
       .eq('id', recipientIdValidation.data)
       .eq('letter_id', letterIdValidation.data)
@@ -128,19 +115,7 @@ export async function PATCH(
   context: RouteContext
 ) {
   try {
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll(); },
-          setAll(cookiesToSet) {
-            try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch {}
-          },
-        },
-      }
-    );
+    const supabase = await createClient();
 
     const {
       data: { session },
@@ -162,7 +137,7 @@ export async function PATCH(
 
     // Verify the recipient exists and belongs to the user
     const { data: existingRecipient, error: fetchError } = await supabase
-      .from('recipients')
+      .from('equityletter_recipients')
       .select('id')
       .eq('id', recipientIdValidation.data)
       .eq('letter_id', letterIdValidation.data)
@@ -216,7 +191,7 @@ export async function PATCH(
     }
 
     const { data: updatedRecipient, error: updateError } = await supabase
-      .from('recipients')
+      .from('equityletter_recipients')
       .update(cleanedUpdate)
       .eq('id', recipientIdValidation.data)
       .eq('letter_id', letterIdValidation.data)
@@ -246,19 +221,7 @@ export async function DELETE(
   context: RouteContext
 ) {
   try {
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll(); },
-          setAll(cookiesToSet) {
-            try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch {}
-          },
-        },
-      }
-    );
+    const supabase = await createClient();
 
     const {
       data: { session },
@@ -280,7 +243,7 @@ export async function DELETE(
 
     // Verify the recipient exists before deleting
     const { data: existingRecipient, error: fetchError } = await supabase
-      .from('recipients')
+      .from('equityletter_recipients')
       .select('id')
       .eq('id', recipientIdValidation.data)
       .eq('letter_id', letterIdValidation.data)
@@ -292,7 +255,7 @@ export async function DELETE(
     }
 
     const { error: deleteError } = await supabase
-      .from('recipients')
+      .from('equityletter_recipients')
       .delete()
       .eq('id', recipientIdValidation.data)
       .eq('letter_id', letterIdValidation.data)

@@ -56,7 +56,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     if (!idValidation.success) return validationErrorResponse(idValidation.error);
 
     const { data: letter, error } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select(LETTER_COLUMNS)
       .eq('id', idValidation.data)
       .eq('user_id', user.id)
@@ -81,7 +81,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     if (!idValidation.success) return validationErrorResponse(idValidation.error);
 
     const { data: existingLetter, error: fetchError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select('id, status, scheduled_at')
       .eq('id', idValidation.data)
       .eq('user_id', user.id)
@@ -121,7 +121,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const { data: updatedLetter, error: updateError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .update(cleanedUpdate)
       .eq('id', idValidation.data)
       .eq('user_id', user.id)
@@ -154,7 +154,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     if (!idValidation.success) return validationErrorResponse(idValidation.error);
 
     const { data: existingLetter, error: fetchError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select('id')
       .eq('id', idValidation.data)
       .eq('user_id', user.id)
@@ -163,7 +163,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     if (fetchError || !existingLetter) return notFoundResponse('letter');
 
     const { error: deleteError } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .delete()
       .eq('id', idValidation.data)
       .eq('user_id', user.id);

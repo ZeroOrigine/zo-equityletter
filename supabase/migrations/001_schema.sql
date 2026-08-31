@@ -1,3 +1,15 @@
+-- ============================================================
+-- SUPERSEDED / NEVER APPLIED — do not run this file.
+-- finding #4749: this is the second file numbered 001. The other
+-- one (001_base_schema.sql) ran; this one never did, so the product
+-- tables it declares (letters, recipients) did not exist for the 158
+-- days EquityLetter was called live. It is superseded by
+-- 004_equityletter_own_schema.sql, which uses PRODUCT-PREFIXED names
+-- (equityletter_letters, equityletter_recipients). Running this file
+-- would create unprefixed tables the code no longer references and
+-- that collide with the fleet's shared namespace.
+-- ============================================================
+
 -- ============================================================================
 -- EquityLetter — Production-Ready PostgreSQL Schema for Supabase
 -- ============================================================================

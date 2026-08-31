@@ -84,7 +84,7 @@ export async function GET(request: NextRequest) {
     const statusFilter = searchParams.get('status');
 
     let countQuery = supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id);
 
@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
     }
 
     let dataQuery = supabase
-      .from('letters')
+      .from('equityletter_letters')
       .select(LETTER_COLUMNS)
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { data: letter, error } = await supabase
-      .from('letters')
+      .from('equityletter_letters')
       .insert({
         user_id: user.id,
         title,

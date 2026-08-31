@@ -31,7 +31,7 @@ export async function handleCheckoutSessionCompleted(
   const supabase = getAdminClient();
 
   const { error } = await supabase
-    .from('subscriptions')
+    .from('equityletter_subscriptions')
     .update({
       stripe_customer_id: customerId,
       stripe_subscription_id: subscriptionId,
@@ -67,13 +67,13 @@ export async function handleSubscriptionUpdated(
   };
 
   let result = await supabase
-    .from('subscriptions')
+    .from('equityletter_subscriptions')
     .update(updateData)
     .eq('stripe_subscription_id', subscription.id);
 
   if (result.error && userId) {
     result = await supabase
-      .from('subscriptions')
+      .from('equityletter_subscriptions')
       .update(updateData)
       .eq('user_id', userId);
   }
@@ -90,7 +90,7 @@ export async function handleSubscriptionDeleted(
   const supabase = getAdminClient();
 
   const { error } = await supabase
-    .from('subscriptions')
+    .from('equityletter_subscriptions')
     .update({
       plan: 'free',
       status: 'canceled',
@@ -112,7 +112,7 @@ export async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
   const supabase = getAdminClient();
 
   const { error } = await supabase
-    .from('subscriptions')
+    .from('equityletter_subscriptions')
     .update({ status: 'past_due' })
     .eq('stripe_subscription_id', subscriptionId);
 

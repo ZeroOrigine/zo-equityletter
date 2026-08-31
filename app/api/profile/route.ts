@@ -34,7 +34,7 @@ export async function GET() {
     if (!user) return unauthorizedResponse();
 
     const { data: profile, error } = await supabase
-      .from('profiles')
+      .from('equityletter_profiles')
       .select(PROFILE_COLUMNS)
       .eq('id', user.id)
       .single();
@@ -75,7 +75,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     const { data: updatedProfile, error } = await supabase
-      .from('profiles')
+      .from('equityletter_profiles')
       .update(cleanedUpdate)
       .eq('id', user.id)
       .select(PROFILE_COLUMNS)
