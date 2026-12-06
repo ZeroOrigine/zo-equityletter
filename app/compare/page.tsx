@@ -435,8 +435,9 @@ export default function ComparePage() {
           <p className="text-sm text-gray-500">
             &copy; {new Date().getFullYear()} EquityLetter by ZeroOrigine. Educational content, not financial advice.
           </p>
+          <p className="mt-2 text-xs text-gray-500"><Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms-of-service" className="underline">Terms of Service</Link></p>
           <div className="flex gap-6">
-            <Link href="/terms" className="text-sm text-gray-500 hover:text-gray-700">Terms</Link>
+            <Link href="/terms" className="text-sm text-gray-500 hover:text-gray-700">Glossary</Link>
             <Link href="/compare" className="text-sm text-gray-500 hover:text-gray-700">Compare</Link>
             <Link href="/archive" className="text-sm text-gray-500 hover:text-gray-700">Archive</Link>
           </div>
